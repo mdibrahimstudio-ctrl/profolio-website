@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Pause, Play, RotateCw } from "lucide-react";
 import { Link, useRoute } from "wouter";
 import ThemeToggle from "../components/ThemeToggle";
+import { useScrollReveal } from "../hooks/useScrollReveal";
 
 const products = [
   { id: "01", title: "Christmas Ornaments", type: "PSD pack", image: "/assets/01-ornaments-psd.jpg", summary: "Ten isolated ornaments, each on its own editable Smart Object layer.", made: "Each ornament is isolated, named and packed as a true Smart Object so a designer can change colour, scale and texture without rebuilding the scene.", tools: "Photoshop / Smart Objects", accent: "peach" },
@@ -31,6 +32,7 @@ export default function ProductPage() {
   const product = useMemo(() => products.find((item) => item.id === params?.id) ?? products[0], [params?.id]);
   const [stage, setStage] = useState(0);
   const [playing, setPlaying] = useState(true);
+  useScrollReveal([product.id]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -85,9 +87,9 @@ export default function ProductPage() {
         </div>
       </section>
 
-      <section className="product-details section-pad"><div className="product-detail-block"><p className="eyebrow">The brief</p><h2>Made to be<br /><em>opened, not admired.</em></h2></div><div className="product-detail-block detail-text"><p>{product.made}</p><div className="detail-facts"><div><span>Format</span><strong>{product.type}</strong></div><div><span>Built with</span><strong>{product.tools}</strong></div><div><span>Availability</span><strong>Ready to license</strong></div></div><a href="mailto:mdibrahim.studio@gmail.com" className="button button-dark">Talk about a custom version <ArrowRight size={17} /></a></div></section>
+      <section className="product-details section-pad scroll-reveal" data-reveal><div className="product-detail-block"><p className="eyebrow">The brief</p><h2>Made to be<br /><em>opened, not admired.</em></h2></div><div className="product-detail-block detail-text"><p>{product.made}</p><div className="detail-facts"><div><span>Format</span><strong>{product.type}</strong></div><div><span>Built with</span><strong>{product.tools}</strong></div><div><span>Availability</span><strong>Ready to license</strong></div></div><a href="mailto:mdibrahim.studio@gmail.com" className="button button-dark">Talk about a custom version <ArrowRight size={17} /></a></div></section>
 
-      <section className="next-project section-pad"><p className="eyebrow">Keep looking</p><div className="next-project-row"><Link href={`/product/${product.id === "13" ? "01" : String(Number(product.id) + 1).padStart(2, "0")}`}><span>Next product</span><strong>{products.find((item) => item.id === (product.id === "13" ? "01" : String(Number(product.id) + 1).padStart(2, "0")))?.title}</strong><ArrowRight size={22} /></Link><Link href="/#work" className="all-work-link">All work <ArrowUpRight size={16} /></Link></div></section>
+      <section className="next-project section-pad scroll-reveal" data-reveal><p className="eyebrow">Keep looking</p><div className="next-project-row"><Link href={`/product/${product.id === "13" ? "01" : String(Number(product.id) + 1).padStart(2, "0")}`}><span>Next product</span><strong>{products.find((item) => item.id === (product.id === "13" ? "01" : String(Number(product.id) + 1).padStart(2, "0")))?.title}</strong><ArrowRight size={22} /></Link><Link href="/#work" className="all-work-link">All work <ArrowUpRight size={16} /></Link></div></section>
 
       <footer className="site-footer"><Link href="/" className="wordmark"><span className="wordmark-mark">M</span><span>mdibrahim<span className="wordmark-dot">.</span>studio</span></Link><span>© 2026 Md Ibrahim</span><a href="mailto:mdibrahim.studio@gmail.com">Email <ArrowUpRight size={14} /></a></footer>
     </main>

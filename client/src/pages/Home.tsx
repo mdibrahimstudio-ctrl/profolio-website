@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Link } from "wouter";
 import ThemeToggle from "../components/ThemeToggle";
+import { useScrollReveal } from "../hooks/useScrollReveal";
 
 const email = "mdibrahim.studio@gmail.com";
 
@@ -164,6 +165,7 @@ export default function Home() {
   const [filter, setFilter] = useState("All work");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [showAll, setShowAll] = useState(false);
+  useScrollReveal([filter, showAll]);
 
   const visibleProjects = useMemo(() => {
     const filtered = filter === "All work" ? projects : projects.filter((project) => project.type === filter || project.type.includes(filter));
@@ -173,7 +175,7 @@ export default function Home() {
   const closeMobileNav = () => setMobileNavOpen(false);
 
   return (
-    <main className="site-shell">
+    <main className="site-shell home-page-enter">
       <header className="site-header">
         <a href="#top" className="wordmark" onClick={closeMobileNav} aria-label="Md Ibrahim home">
           <span className="wordmark-mark">M</span>
@@ -217,22 +219,22 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="marquee" aria-label="Portfolio specialties">
+      <section className="marquee scroll-reveal" data-reveal aria-label="Portfolio specialties">
         <div className="marquee-track"><span>Built by hand</span><i>✳</i><span>Made to be used</span><i>✳</i><span>Files that make sense</span><i>✳</i><span>Built by hand</span><i>✳</i><span>Made to be used</span><i>✳</i></div>
       </section>
 
       <section className="work section-pad" id="work">
-        <div className="section-heading">
+        <div className="section-heading scroll-reveal" data-reveal>
           <div><p className="eyebrow">01 / Selected work</p><h2>Things I’ve<br /><em>made lately.</em></h2></div>
           <p className="section-intro">Thirteen pieces from my current work — the kind of assets I sell on Creative Market. Open, edit, and make them yours.</p>
         </div>
-        <div className="filter-row" role="tablist" aria-label="Filter selected work">
+        <div className="filter-row scroll-reveal" data-reveal role="tablist" aria-label="Filter selected work">
           {filters.map((item) => <button key={item} className={filter === item ? "active" : ""} onClick={() => { setFilter(item); setShowAll(true); }} role="tab" aria-selected={filter === item}>{item}</button>)}
         </div>
         <div className="project-grid">
           {visibleProjects.map((project, index) => (
             <Link href={`/product/${project.number}`} className="project-link" key={project.number}>
-              <article className={`project-card ${project.featured ? "featured" : ""} tone-${project.tone}`}>
+              <article className={`project-card scroll-reveal ${project.featured ? "featured" : ""} tone-${project.tone}`} data-reveal>
                 <div className="project-image-wrap">
                   <span className="project-number">{project.number}</span>
                   <img src={project.image} alt={`${project.title} — ${project.type}`} className="project-image" loading={index > 2 ? "lazy" : "eager"} />
@@ -246,18 +248,18 @@ export default function Home() {
         {filter === "All work" && !showAll && <button className="load-more" onClick={() => setShowAll(true)}>View all 13 pieces <Plus size={16} /></button>}
       </section>
 
-      <section className="about section-pad" id="about">
+      <section className="about section-pad scroll-reveal" data-reveal id="about">
         <div className="about-label"><p className="eyebrow">02 / About</p><div className="vertical-rule" /><p className="side-note">A designer building<br />for other designers.</p></div>
         <div className="about-main"><h2>Good assets get<br /><em>out of the way.</em></h2><p className="about-lead">I’m Md Ibrahim, a graphic designer from Bangladesh. I build design assets the way I would want to buy them: <strong>clean, organised, and honest about what each file can do.</strong></p><p>Every pack is made by hand and checked before it ships — layers named, files organised, and the limits of each file stated plainly. This portfolio shows the work behind my Creative Market shop.</p><a className="text-link" href={`mailto:${email}`}>More questions? Email me <ArrowUpRight size={16} /></a></div>
         <div className="about-details"><div><span>Based in</span><strong>Bangladesh</strong></div><div><span>Focus</span><strong>PSD packs, mockups,<br />fonts, icons, illustrations</strong></div><div><span>Working method</span><strong>Clean layers, named files,<br />honest file notes</strong></div></div>
       </section>
 
       <section className="categories section-pad" id="categories">
-        <div className="section-heading categories-heading"><div><p className="eyebrow">03 / What I make</p><h2>Eight ways to<br /><em>start something.</em></h2></div><p className="section-intro">Different formats, same approach: built by hand, checked properly, ready to use.</p></div>
-        <div className="category-list">{categories.map(([number, title, description]) => <article className="category-item" key={number}><span className="category-number">{number}</span><h3>{title}</h3><p>{description}</p><ArrowUpRight size={19} className="category-arrow" /></article>)}</div>
+        <div className="section-heading categories-heading scroll-reveal" data-reveal><div><p className="eyebrow">03 / What I make</p><h2>Eight ways to<br /><em>start something.</em></h2></div><p className="section-intro">Different formats, same approach: built by hand, checked properly, ready to use.</p></div>
+        <div className="category-list">{categories.map(([number, title, description]) => <article className="category-item scroll-reveal" data-reveal key={number}><span className="category-number">{number}</span><h3>{title}</h3><p>{description}</p><ArrowUpRight size={19} className="category-arrow" /></article>)}</div>
       </section>
 
-      <section className="contact section-pad" id="contact">
+      <section className="contact section-pad scroll-reveal" data-reveal id="contact">
         <div className="contact-top"><p className="eyebrow">04 / Get in touch</p><p>Licensing / Custom work / A good idea</p></div>
         <div className="contact-content"><h2>Have a project<br /><em>in mind?</em></h2><a className="contact-email" href={`mailto:${email}`}>{email} <ArrowUpRight size={31} strokeWidth={1.5} /></a></div>
         <div className="contact-bottom"><span>Let’s make something useful.</span><a href="#top">Back to top <ChevronDown size={15} className="rotate-up" /></a></div>
