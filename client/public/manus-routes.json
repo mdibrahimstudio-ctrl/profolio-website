@@ -1,1 +1,1 @@
-{"routes":[{"path":"/","title":"Md Ibrahim — Creative Portfolio"}]}
+{"routes":[{"path":"/","title":"Md Ibrahim — Creative Portfolio"},{"path":"/product/:id","title":"Product making-of — Md Ibrahim"}]}

@@ -9,6 +9,7 @@ import {
   Plus,
   X,
 } from "lucide-react";
+import { Link } from "wouter";
 
 const email = "mdibrahim.studio@gmail.com";
 
@@ -228,14 +229,16 @@ export default function Home() {
         </div>
         <div className="project-grid">
           {visibleProjects.map((project, index) => (
-            <article className={`project-card ${project.featured ? "featured" : ""} tone-${project.tone}`} key={project.number}>
-              <div className="project-image-wrap">
-                <span className="project-number">{project.number}</span>
-                <img src={project.image} alt={`${project.title} — ${project.type}`} className="project-image" loading={index > 2 ? "lazy" : "eager"} />
-                <span className="project-arrow"><ArrowUpRight size={18} /></span>
-              </div>
-              <div className="project-meta"><div><p className="project-type">{project.type}</p><h3>{project.shortTitle}</h3></div><p className="project-description">{project.description}</p></div>
-            </article>
+            <Link href={`/product/${project.number}`} className="project-link" key={project.number}>
+              <article className={`project-card ${project.featured ? "featured" : ""} tone-${project.tone}`}>
+                <div className="project-image-wrap">
+                  <span className="project-number">{project.number}</span>
+                  <img src={project.image} alt={`${project.title} — ${project.type}`} className="project-image" loading={index > 2 ? "lazy" : "eager"} />
+                  <span className="project-arrow"><ArrowUpRight size={18} /></span>
+                </div>
+                <div className="project-meta"><div><p className="project-type">{project.type}</p><h3>{project.shortTitle}</h3></div><p className="project-description">{project.description}</p></div>
+              </article>
+            </Link>
           ))}
         </div>
         {filter === "All work" && !showAll && <button className="load-more" onClick={() => setShowAll(true)}>View all 13 pieces <Plus size={16} /></button>}
