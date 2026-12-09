@@ -33,6 +33,10 @@ export default function ProductPage() {
   const [playing, setPlaying] = useState(true);
 
   useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [params?.id]);
+
+  useEffect(() => {
     if (!playing) return;
     const timer = window.setInterval(() => setStage((value) => (value + 1) % stages.length), 3100);
     return () => window.clearInterval(timer);
@@ -44,7 +48,7 @@ export default function ProductPage() {
   };
 
   return (
-    <main className="product-page">
+    <main className="product-page product-page-enter">
       <header className="product-header">
         <Link href="/" className="wordmark"><span className="wordmark-mark">M</span><span>mdibrahim<span className="wordmark-dot">.</span>studio</span></Link>
         <ThemeToggle />

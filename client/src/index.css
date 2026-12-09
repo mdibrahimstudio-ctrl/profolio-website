@@ -397,3 +397,25 @@ html.dark .site-footer { background: var(--dark); }
   .product-header .theme-switch-label { display: none; }
   .product-header .auto-reset { display: none; }
 }
+
+/* Product route entrance: reveal the top content first, then the making lab. */
+.product-page-enter .product-header { animation: productHeaderIn 520ms cubic-bezier(.2,.75,.25,1) both; }
+.product-page-enter .product-hero { animation: productSectionIn 700ms 90ms cubic-bezier(.2,.75,.25,1) both; }
+.product-page-enter .making-lab { animation: productSectionIn 760ms 180ms cubic-bezier(.2,.75,.25,1) both; }
+.product-page-enter .product-details { animation: productSectionIn 760ms 290ms cubic-bezier(.2,.75,.25,1) both; }
+.product-page-enter .next-project { animation: productSectionIn 760ms 390ms cubic-bezier(.2,.75,.25,1) both; }
+.product-page-enter .stage-canvas { animation: labCanvasIn 900ms 420ms cubic-bezier(.2,.75,.25,1) both; }
+.product-page-enter .stage-object-main { animation: stageObjectIn 1100ms 520ms cubic-bezier(.2,.75,.25,1) both; }
+@keyframes productHeaderIn { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes productSectionIn { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes labCanvasIn { from { opacity: 0; transform: scale(.965) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes stageObjectIn { from { opacity: 0; transform: translate(-50%, -50%) translateZ(-120px) rotateX(60deg) rotateZ(-12deg) scale(.72); } to { opacity: 1; transform: translate(-50%, -50%) translateZ(25px) rotateX(48deg) rotateZ(7deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .product-page-enter .product-header,
+  .product-page-enter .product-hero,
+  .product-page-enter .making-lab,
+  .product-page-enter .product-details,
+  .product-page-enter .next-project,
+  .product-page-enter .stage-canvas,
+  .product-page-enter .stage-object-main { animation: none; }
+}
