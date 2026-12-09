@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Pause, Play, RotateCw } from "lucide-react";
 import { Link, useRoute } from "wouter";
+import ThemeToggle from "../components/ThemeToggle";
 
 const products = [
   { id: "01", title: "Christmas Ornaments", type: "PSD pack", image: "/assets/01-ornaments-psd.jpg", summary: "Ten isolated ornaments, each on its own editable Smart Object layer.", made: "Each ornament is isolated, named and packed as a true Smart Object so a designer can change colour, scale and texture without rebuilding the scene.", tools: "Photoshop / Smart Objects", accent: "peach" },
@@ -46,6 +47,7 @@ export default function ProductPage() {
     <main className="product-page">
       <header className="product-header">
         <Link href="/" className="wordmark"><span className="wordmark-mark">M</span><span>mdibrahim<span className="wordmark-dot">.</span>studio</span></Link>
+        <ThemeToggle />
         <Link href="/#work" className="back-link"><ArrowLeft size={15} /> Back to work</Link>
       </header>
 

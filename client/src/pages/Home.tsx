@@ -10,6 +10,7 @@ import {
   X,
 } from "lucide-react";
 import { Link } from "wouter";
+import ThemeToggle from "../components/ThemeToggle";
 
 const email = "mdibrahim.studio@gmail.com";
 
@@ -184,6 +185,7 @@ export default function Home() {
           <a href="#categories" onClick={closeMobileNav}>What I make <span>03</span></a>
           <a className="nav-contact" href={`mailto:${email}`} onClick={closeMobileNav}>Let's talk <ArrowUpRight size={15} strokeWidth={1.8} /></a>
         </nav>
+        <ThemeToggle />
         <button className="menu-toggle" aria-label={mobileNavOpen ? "Close menu" : "Open menu"} onClick={() => setMobileNavOpen((value) => !value)}>
           {mobileNavOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
