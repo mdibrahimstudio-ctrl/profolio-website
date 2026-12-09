@@ -381,6 +381,7 @@ html.dark .detail-text > p,
 html.dark .product-title-wrap p { color: #aeb5b7; }
 html.dark .project-image-wrap { background: #202830; }
 html.dark .filter-row button:hover { color: var(--ink); }
+html.dark .filter-row button.active { background: var(--button-bg); color: var(--button-text); }
 html.dark .next-project { background: var(--paper-deep); }
 html.dark .product-header { border-color: var(--line); }
 html.dark .product-contact,
